@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Card Calculator</title>
+    <meta name="description" content="Gift Card Calculator tool to calculate VAT, delivery fees and total cost for selected gift cards.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Gift Card Calculator</h1>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="giftcard.html" class="active">Gift Card Calculator</a></li>
+            <li><a href="books.html">Book Search</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="giftcard-section">
+
+    <h2>Calculate Your Gift Card Total</h2>
+    <p class="section-intro">
+        Enter a VAT-inclusive value, select a quantity, and choose your delivery method.
+    </p>
+
+    <div class="calc-layout">
+
+        <!-- LEFT SIDE FORM -->
+        <form id="giftcardForm" class="calc-left"> <!--user input form for calculation.-->
+
+            <div class="form-row">
+                <label for="cardValue">Gift card value (per card, £5–£200):</label>
+                <input type="number" id="cardValue" min="5" max="200" step="0.01" required> <!--input for card value, noting a minumum of £5, and a maximum of £200-->
+                <span class="error-message" id="valueError"></span>
+            </div>
+
+            <div class="form-row">
+                <label for="quantity">Quantity (1–20):</label>
+                <input type="number" id="quantity" min="1" max="20" step="1" required>
+                <span class="error-message" id="quantityError"></span>
+            </div>
+
+            <!-- Gift Wrap -->
+            <div class="form-row">
+                <label class="checkbox-option">
+                    <input type="checkbox" id="giftWrap"> <!--a checkbox for selecting optional giftwrapping. -->
+                    Premium Gift Wrap (£2.50 per card)
+                </label>
+            </div>
+
+            <!-- Delivery Options -->
+            <fieldset class="form-row delivery-options">
+                <legend>Delivery method:</legend>
+
+                <label><input type="radio" name="delivery" value="egift" checked>
+                    E-gift (No fees)
+                </label>
+
+                <label><input type="radio" name="delivery" value="standard">
+                    Standard Shipping — £3.00 handling + £1.99 shipping
+                </label>
+
+                <label><input type="radio" name="delivery" value="express">
+                    Express Shipping — £3.00 handling + £4.99 shipping
+                </label>
+
+                <label><input type="radio" name="delivery" value="nextday">
+                    Next Day Shipping — £3.00 handling + £7.99 shipping
+                </label>
+
+                <span class="error-message" id="deliveryError"></span>
+            </fieldset>
+
+            <button type="submit" class="btn">Calculate Total</button>
+
+             <p class="delivery-info">
+            Please note: All physical giftcard orders will include a £3.00 flat handling fee, plus shipping fees.
+        </p>
+        </form>
+
+    
+
+        <!-- RIGHT SIDE RESULTS -->
+        <aside id="resultsPanel" class="calc-right hidden"> <!--this is hidden, until the form is submitted.-->
+            <h3>Cost Breakdown</h3>
+
+            <p><strong>Subtotal (EX-VAT):</strong> £<span id="subtotalExVat">0.00</span></p>
+            <p><strong>VAT Amount:</strong> £<span id="vatAmount">0.00</span></p>
+            <p><strong>Handling Fee:</strong> £<span id="handlingFee">0.00</span></p>
+            <p><strong>Shipping Fee:</strong> £<span id="shippingFee">0.00</span></p>
+            <p><strong>Gift Wrap:</strong> £<span id="giftWrapFee">0.00</span></p>
+
+            <hr>
+
+            <p class="total">
+                <strong>Total to Pay:</strong> £<span id="totalToPay">0.00</span>
+            </p>
+        </aside>
+
+    </div>
+</section>
+</main>
+
+<footer> <!--a footer with author's information, and consistent branding throughout the site.-->    
+    <p>© 2025 — Book Search & Gift Card Calculator</p>
+    <p>Created by Sean Currie — 
+        <a href="mailto:scurri301@caledonian.ac.uk">scurri301@caledonian.ac.uk</a>
+    </p>
+</footer>
+
+<script src="js/giftcard.js"></script>
+
+</body>
+</html>

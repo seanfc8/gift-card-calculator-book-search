@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Search - Book Search & Gift Card Calculator</title>
+    <meta name="description" content="Search for books using the Open Library API. Filter by year, cover availability, and sorting preferences.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+    <nav class="navbar">
+        <h1 class="logo">Book Search</h1>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="giftcard.html">Gift Card Calculator</a></li>
+            <li><a href="books.html" class="active">Book Search</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+    <main>
+        <section class="search-section"> 
+        <h2>Search for a Book</h2>
+<p class="search-hint">Enter a keyword such as an author or title to search the Open Library database.</p>
+
+       <!--form for book search input-->
+        <form id="bookSearchForm"> 
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Enter book title or author..."
+                required
+            >
+            <button class="btn" type="submit">Search</button>
+        </form>
+        
+        <!-- hint for expanding book details -->
+        <p class="expand-hint">(Click a book title for more information)</p>
+
+
+        <p id="statusMessage" class="status-message"></p>
+
+        
+    <div class="filters">
+    <label>
+        <input type="checkbox" id="coverFilter">
+        Only show books with covers
+    </label>
+
+    <label>
+        <!--dropdown for year filtering-->
+    <select id="yearFilter">
+        <option value="">Filter by year</option>
+        <option value="before1900">Before 1900</option>
+        <option value="1900-1920">1900–1920</option>
+        <option value="1920-1940">1920–1940</option>
+        <option value="1940-1960">1940–1960</option>
+        <option value="1960-1980">1960–1980</option>
+        <option value="1980-2000">1980–2000</option>
+        <option value="2000-2020">2000–2020</option>
+        <option value="2020-present">2020–Present</option>
+    </select>
+</label>
+
+   <label>
+    <!--dropdown for alternative sorting-->
+        <select id="sortFilter">
+            <option value="az">Sort: A → Z</option>
+            <option value="za">Sort: Z → A</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+        </select>
+    </label>
+</div>
+
+
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <div id="resultsSection" class="results-section">
+        <!-- JavaScript will insert results here -->
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2025 - Book Search & Gift Card Calculator</p>
+    <p>Created by Sean Currie — 
+        <a href="mailto:scurri301@caledonian.ac.uk">scurri301@caledonian.ac.uk</a>
+    </p>
+</footer>
+
+
+<script src="js/books.js"></script>
+</body>
+</html>
